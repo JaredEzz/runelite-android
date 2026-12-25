@@ -416,3 +416,4 @@
 # ----------------------------------------------------------------------------
 -dontoptimize
 -keep class org.sqlite.** { *; }
+-keep class com.harbourmaster.** { *; }

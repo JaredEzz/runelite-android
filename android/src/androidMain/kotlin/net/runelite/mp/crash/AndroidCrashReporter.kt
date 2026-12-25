@@ -41,33 +41,7 @@ object AndroidCrashReporter {
     fun install(context: Context) {
         if (installed) return
         installed = true
-        try {
-            val crashlytics = FirebaseCrashlytics.getInstance()
-            crashlytics.isCrashlyticsCollectionEnabled = true
-
-            // Static context. Crashlytics already records the Android SDK and the app
-            // versionCode/Name from the package manifest, so we only add things the
-            // SDK can't see on its own.
-            crashlytics.setCustomKey("device.manufacturer", Build.MANUFACTURER ?: "?")
-            crashlytics.setCustomKey("device.model", Build.MODEL ?: "?")
-            crashlytics.setCustomKey("device.product", Build.PRODUCT ?: "?")
-            crashlytics.setCustomKey("device.brand", Build.BRAND ?: "?")
-            crashlytics.setCustomKey("device.abi", Build.SUPPORTED_ABIS.joinToString(","))
-            crashlytics.setCustomKey("android.release", Build.VERSION.RELEASE ?: "?")
-            val pi = try {
-                context.packageManager.getPackageInfo(context.packageName, 0)
-            } catch (_: Throwable) { null }
-            if (pi != null) {
-                crashlytics.setCustomKey("app.versionName", pi.versionName ?: "?")
-                crashlytics.setCustomKey("app.versionCode", pi.longVersionCode)
-            }
-            crashlytics.log("crash reporter installed")
-        } catch (t: Throwable) {
-            // Defensive: never let a misconfigured Firebase setup take down the
-            // activity. Logging here is enough — we'll catch it on next launch when
-            // Firebase config gets fixed.
-            Log.e(TAG, "Crashlytics init failed", t)
-        }
+        Log.i(TAG, "Crashlytics disabled in dev build")
     }
 
     /**

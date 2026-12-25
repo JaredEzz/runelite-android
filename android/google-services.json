@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:665008950421:android:fdf896594cf5cb2f719f9c",
         "android_client_info": {
-          "package_name": "net.runelite.mp"
+          "package_name": "net.runelite.mp.dev"
         }
       },
       "oauth_client": [],

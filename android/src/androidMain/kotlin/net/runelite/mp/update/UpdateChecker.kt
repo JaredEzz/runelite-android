@@ -46,30 +46,7 @@ internal object UpdateChecker
     data class Release(val tag: String, val apkName: String, val apkUrl: String, val apkSize: Long)
 
     /** The latest published release if it is newer than this build, else null. */
-    fun newerRelease(): Release?
-    {
-        return try
-        {
-            val json = JSONObject(get("$API/releases/latest"))
-            val tag = json.getString("tag_name")
-            if (compareTags(tag, currentTag) <= 0) return null
-            val assets = json.getJSONArray("assets")
-            for (i in 0 until assets.length())
-            {
-                val asset = assets.getJSONObject(i)
-                val name = asset.getString("name")
-                if (name.endsWith(".apk"))
-                    return Release(tag, name, asset.getString("browser_download_url"), asset.optLong("size", -1))
-            }
-            Log.w(TAG, "release $tag has no APK asset")
-            null
-        }
-        catch (t: Throwable)
-        {
-            Log.w(TAG, "release check failed", t)
-            null
-        }
-    }
+    fun newerRelease(): Release? = null
 
     /**
      * Repo owner first, then authors of merged PRs by PR count. Upstream RuneLite's own

@@ -14,6 +14,7 @@ object PluginBootstrap {
     private val PLUGIN_PACKAGES = listOf(
         "net.runelite.client.plugins",
         "rs117.hd",
+        "com.harbourmaster",
     )
 
     /**
@@ -71,6 +72,7 @@ object PluginBootstrap {
     private val DEFAULT_PINNED_PLUGINS = listOf(
         "net.runelite.client.plugins.gpugles.GpuGlesPlugin",
         "net.runelite.client.plugins.stretchedmode.StretchedModePlugin",
+        "com.harbourmaster.HarbourmasterPlugin",
     )
 
     /**

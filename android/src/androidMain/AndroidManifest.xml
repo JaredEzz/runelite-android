@@ -18,7 +18,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>-->
 
     <application
-        android:label="RuneLite"
+        android:label="RuneLite Dev"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="false"
@@ -26,6 +26,8 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
         <service android:name=".account.RuneLiteLoginService" android:exported="false" android:foregroundServiceType="shortService" />
         <profileable android:shell="true" android:enabled="true" />
         <!-- Shares downloaded update APKs with the system package installer. -->
@@ -84,19 +86,6 @@
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|screenLayout|smallestScreenSize"
             android:theme="@android:style/Theme.Black.NoTitleBar">
-            <!-- The OAuth redirect for Jagex's mobile client, which is what lets sign-in
-                 run in the real browser and come back as an Intent. The scheme is the one
-                 that client is registered with at Jagex, so it is not ours to choose; the
-                 official OSRS app claims the same one, and with both installed Android
-                 will ask which should receive the redirect. singleTask so it arrives at
-                 the instance already running the flow, via onNewIntent, rather than
-                 stacking a second copy. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="com.jagex.mobilesdk.android.osrs" />
-            </intent-filter>
         </activity><!--
 
 

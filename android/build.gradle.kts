@@ -242,6 +242,7 @@ if (androidSdkAvailable) {
         // dex on the device. Pure Java; kept whole in proguard-rules.pro.
         "implementation"("com.android.tools:r8:9.5.28")
         "implementation"(files(androidH2.flatMap { it.archiveFile }))
+        "implementation"(files("libs/harbourmaster.jar"))
         "implementation"("$sqliteJdbc:without-natives@jar")
         // ASM for ClientPreparer's transforms over the downloaded injected client.
         "implementation"("org.ow2.asm:asm:9.8")
@@ -693,7 +694,7 @@ if (androidSdkAvailable) {
         compileSdk = 37
 
         defaultConfig {
-            applicationId = "net.runelite.mp"
+            applicationId = "net.runelite.mp.dev"
             // minSdk = 26 is the floor flatlaf/jsvg require. Lambda invokedynamics from
             // older bytecode levels still hit "LambdaMetafactory.metafactory" hidden-API
             // failures at runtime — TODO: pre-process the injected + runelite-client jars
@@ -853,7 +854,7 @@ if (androidSdkAvailable) {
             // SignatureGuard inside the APK reads this and refuses to boot if the
             // installed APK's signing key doesn't match (e.g. someone disassembled,
             // patched, and re-signed it with a different cert).
-            buildConfigField("String", "EXPECTED_SIGNING_SHA256", "\"1A207D8B2E29791E56E1750EDE6A32CA56AA10FB7AD36DA1E3DDF12B7BFB8E7E\"")
+            buildConfigField("String", "EXPECTED_SIGNING_SHA256", "\"\"")
         }
         // Debug builds normally set debuggable=true which enables CheckJNI — wraps every
         // JNI call (AwtNative.blit/fillRect, Float.floatToRawIntBits, etc.) in validation
